@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Refresh viem development dependencies to clear WebSocket security findings.
 - Refresh pinned GitHub Actions for SDK checks and releases.
 - Upgrade the Envio example to remove vulnerable development dependencies.
 
