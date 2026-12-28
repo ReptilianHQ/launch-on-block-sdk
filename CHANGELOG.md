@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Upgrade the Envio example to remove vulnerable development dependencies.
+
 ## 0.10.0 — 2026-09-08
 
 - Prove SDK transaction and receipt behavior on a pinned Robinhood fork before publication.
