@@ -48,8 +48,9 @@ try {
     ENVIO_PG_USER: 'postgres', ENVIO_PG_PASSWORD: 'local', ENVIO_PG_DATABASE: 'lob_smoke',
     ENVIO_PG_SCHEMA: 'public', ENVIO_HASURA: 'false', ENVIO_TUI: 'false', ENVIO_INDEXER_PORT: '29899' };
   const cli = join(cwd, 'node_modules/envio/bin.mjs');
+  const endBlockLog = /All chains are caught up to end blocks|Indexed to the end block/;
   const firstLog = run(process.execPath, [cli, 'start'], { cwd, env });
-  assert.match(firstLog, /All chains are caught up to end blocks/);
+  assert.match(firstLog, endBlockLog);
   const query = sql => run('docker', ['exec', name, 'psql', '-U', 'postgres', '-d', 'lob_smoke', '-Atc', sql]).trim();
   const snapshot = () => ({
     events: query('SELECT coalesce(json_agg(t ORDER BY t."logIndex"),\'[]\') FROM "LobProtocolEvent" t;'),
@@ -65,8 +66,8 @@ try {
   assert.equal(before.launches.length, 1);
   assert.equal(before.launches[0].token, '0x0148b4ef4c5fe04ce8c9d5405c91b4dca821b10c');
   const resumeLog = run(process.execPath, [cli, 'start'], { cwd, env });
-  assert.match(resumeLog, /Resuming indexing state/);
-  assert.match(resumeLog, /All chains are caught up to end blocks/);
+  assert.match(resumeLog, /Resuming indexing state|Successfully resumed indexing state/);
+  assert.match(resumeLog, endBlockLog);
   const after = snapshot(); assert.deepEqual(after, beforeRaw);
   const evidence = {
     schemaVersion: 1, observedAt: new Date().toISOString(), chainId: 4663, rpc,
