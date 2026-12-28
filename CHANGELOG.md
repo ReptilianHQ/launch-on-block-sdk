@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Refresh pinned GitHub Actions for SDK checks and releases.
 - Upgrade the Envio example to remove vulnerable development dependencies.
 
 ## 0.10.0 — 2026-09-08
