@@ -123,7 +123,7 @@
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.5",
     "@hegeldev/hegel": "0.4.3",
-    "@types/node": "24.13.2",
+    "@types/node": "26.6.12",
     "publint": "^0.3.22",
     "typescript": "^7.0.2",
     "viem": "^2.58.15",
